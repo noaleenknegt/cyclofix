@@ -1,0 +1,127 @@
+<%- include("partials/header") %>
+
+<section class="card form-card">
+  <h1>Réinitialiser mon mot de passe</h1>
+
+  <% if (notice) { %>
+    <div class="alert alert-info" role="status">
+      <%= notice %>
+    </div>
+  <% } %>
+
+  <% if (globalError) { %>
+    <div class="alert alert-error" role="alert">
+      <%= globalError %>
+    </div>
+  <% } %>
+
+  <form action="/mot-de-passe-oublie/reinitialiser" method="POST" novalidate data-prevent-double-submit>
+    <div class="form-group">
+      <label for="email">Adresse email <span class="required-mark" aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= values.email %>"
+        autocomplete="username"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+        enterkeyhint="next"
+        required
+        <% if (errors.email) { %>aria-invalid="true" aria-describedby="email-error"<% } %>
+      >
+      <% if (errors.email) { %>
+        <p id="email-error" class="field-error"><%= errors.email %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="code">Code à 6 chiffres <span class="required-mark" aria-hidden="true">*</span></label>
+      <p id="code-hint" class="field-hint">Code communiqué par téléphone au 03 84 00 00 00 (valable 15 minutes).</p>
+      <input
+        type="text"
+        id="code"
+        name="code"
+        class="otp-input"
+        value="<%= values.code %>"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        pattern="[0-9]{6}"
+        maxlength="6"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+        enterkeyhint="next"
+        required
+        aria-describedby="code-hint<%= errors.code ? ' code-error' : '' %>"
+        <% if (errors.code) { %>aria-invalid="true"<% } %>
+      >
+      <% if (errors.code) { %>
+        <p id="code-error" class="field-error"><%= errors.code %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="newPassword">Nouveau mot de passe <span class="required-mark" aria-hidden="true">*</span></label>
+      <p id="newPassword-hint" class="field-hint">Au moins 10 caractères, dont au moins un chiffre.</p>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="newPassword"
+          name="newPassword"
+          autocomplete="new-password"
+          enterkeyhint="next"
+          minlength="10"
+          required
+          aria-describedby="newPassword-hint<%= errors.newPassword ? ' newPassword-error' : '' %>"
+          <% if (errors.newPassword) { %>aria-invalid="true"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="newPassword"
+          aria-pressed="false"
+          aria-label="Afficher le nouveau mot de passe"
+        >Afficher</button>
+      </div>
+      <% if (errors.newPassword) { %>
+        <p id="newPassword-error" class="field-error"><%= errors.newPassword %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirmer le nouveau mot de passe <span class="required-mark" aria-hidden="true">*</span></label>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          autocomplete="new-password"
+          enterkeyhint="done"
+          minlength="10"
+          required
+          <% if (errors.confirmPassword) { %>aria-invalid="true" aria-describedby="confirmPassword-error"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="confirmPassword"
+          aria-pressed="false"
+          aria-label="Afficher la confirmation du nouveau mot de passe"
+        >Afficher</button>
+      </div>
+      <% if (errors.confirmPassword) { %>
+        <p id="confirmPassword-error" class="field-error"><%= errors.confirmPassword %></p>
+      <% } %>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Valider le nouveau mot de passe</button>
+  </form>
+
+  <p class="form-footer-link">
+    Besoin d’un nouveau code ? <a href="/mot-de-passe-oublie">Redemander un code</a>
+  </p>
+</section>
+
+<%- include("partials/footer") %>

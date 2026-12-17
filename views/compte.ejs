@@ -1,0 +1,36 @@
+<%- include("partials/header") %>
+
+<section class="card account-card">
+  <h1>Mon espace client</h1>
+
+  <% if (notice) { %>
+    <div class="alert alert-success" role="status">
+      <%= notice %>
+    </div>
+  <% } %>
+
+  <dl class="account-details">
+    <div class="detail-row">
+      <dt>Nom complet</dt>
+      <dd><%= user.firstName %> <%= user.lastName %></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Adresse email</dt>
+      <dd><%= user.email %></dd>
+    </div>
+    <div class="detail-row">
+      <dt>Client depuis le</dt>
+      <dd><%= formattedCreatedAt %></dd>
+    </div>
+  </dl>
+
+  <div class="account-actions">
+    <a href="/compte/mot-de-passe" class="btn btn-secondary">Changer mon mot de passe</a>
+
+    <form action="/deconnexion" method="POST">
+      <button type="submit" class="btn btn-logout">Se déconnecter</button>
+    </form>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

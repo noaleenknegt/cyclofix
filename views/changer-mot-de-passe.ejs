@@ -1,0 +1,103 @@
+<%- include("partials/header") %>
+
+<section class="card form-card">
+  <h1>Changer mon mot de passe</h1>
+  <p class="form-intro">
+    Pour votre sécurité, le changement de mot de passe fermera automatiquement vos sessions ouvertes sur d’autres appareils.
+  </p>
+
+  <% if (globalError) { %>
+    <div class="alert alert-error" role="alert">
+      <%= globalError %>
+    </div>
+  <% } %>
+
+  <form action="/compte/mot-de-passe" method="POST" novalidate data-prevent-double-submit>
+    <div class="form-group">
+      <label for="currentPassword">Mot de passe actuel <span class="required-mark" aria-hidden="true">*</span></label>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="currentPassword"
+          name="currentPassword"
+          autocomplete="current-password"
+          enterkeyhint="next"
+          required
+          <% if (errors.currentPassword) { %>aria-invalid="true" aria-describedby="currentPassword-error"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="currentPassword"
+          aria-pressed="false"
+          aria-label="Afficher le mot de passe actuel"
+        >Afficher</button>
+      </div>
+      <% if (errors.currentPassword) { %>
+        <p id="currentPassword-error" class="field-error"><%= errors.currentPassword %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="newPassword">Nouveau mot de passe <span class="required-mark" aria-hidden="true">*</span></label>
+      <p id="newPassword-hint" class="field-hint">Au moins 10 caractères, dont au moins un chiffre.</p>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="newPassword"
+          name="newPassword"
+          autocomplete="new-password"
+          enterkeyhint="next"
+          minlength="10"
+          required
+          aria-describedby="newPassword-hint<%= errors.newPassword ? ' newPassword-error' : '' %>"
+          <% if (errors.newPassword) { %>aria-invalid="true"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="newPassword"
+          aria-pressed="false"
+          aria-label="Afficher le nouveau mot de passe"
+        >Afficher</button>
+      </div>
+      <% if (errors.newPassword) { %>
+        <p id="newPassword-error" class="field-error"><%= errors.newPassword %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirmer le nouveau mot de passe <span class="required-mark" aria-hidden="true">*</span></label>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          autocomplete="new-password"
+          enterkeyhint="done"
+          minlength="10"
+          required
+          <% if (errors.confirmPassword) { %>aria-invalid="true" aria-describedby="confirmPassword-error"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="confirmPassword"
+          aria-pressed="false"
+          aria-label="Afficher la confirmation du nouveau mot de passe"
+        >Afficher</button>
+      </div>
+      <% if (errors.confirmPassword) { %>
+        <p id="confirmPassword-error" class="field-error"><%= errors.confirmPassword %></p>
+      <% } %>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Enregistrer le nouveau mot de passe</button>
+  </form>
+
+  <p class="form-footer-link">
+    <a href="/compte">Retour à mon compte</a>
+  </p>
+</section>
+
+<%- include("partials/footer") %>

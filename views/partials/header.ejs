@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/forms.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-name">Cyclo’Fix</span>
+        <span class="brand-sub">Atelier vélo · Belfort</span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="main-nav">
+        <% if (currentUser) { %>
+          <a
+            href="/compte"
+            class="nav-link <%= currentPath.startsWith('/compte') ? 'is-active' : '' %>"
+            <%= currentPath === '/compte' ? 'aria-current="page"' : '' %>
+          >Mon compte</a>
+          <form action="/deconnexion" method="POST" class="logout-form">
+            <button type="submit" class="btn btn-logout">Se déconnecter</button>
+          </form>
+        <% } else { %>
+          <a
+            href="/connexion"
+            class="nav-link <%= currentPath === '/connexion' ? 'is-active' : '' %>"
+            <%= currentPath === '/connexion' ? 'aria-current="page"' : '' %>
+          >Se connecter</a>
+          <a
+            href="/inscription"
+            class="btn btn-primary nav-cta"
+            <%= currentPath === '/inscription' ? 'aria-current="page"' : '' %>
+          >Créer un compte</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu-principal" class="container main-content" tabindex="-1">

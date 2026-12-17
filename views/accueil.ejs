@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+
+<section class="card hero-card">
+  <h1>Bienvenue sur l’espace client Cyclo’Fix</h1>
+  <p class="lead">
+    Votre atelier de réparation de vélos rue de la Savoureuse à Belfort ouvre son espace client en ligne.
+  </p>
+
+  <% if (currentUser) { %>
+    <p>
+      Bonjour <strong><%= currentUser.firstName %> <%= currentUser.lastName %></strong>, vous êtes actuellement connecté.
+    </p>
+    <div class="actions-row">
+      <a href="/compte" class="btn btn-primary">Accéder à mon compte</a>
+      <a href="/compte/mot-de-passe" class="btn btn-secondary">Changer mon mot de passe</a>
+    </div>
+  <% } else { %>
+    <p>
+      Créez dès maintenant votre compte personnel pour préparer l’arrivée prochaine du suivi de vos réparations en ligne.
+    </p>
+    <div class="actions-row">
+      <a href="/inscription" class="btn btn-primary">Créer un compte</a>
+      <a href="/connexion" class="btn btn-secondary">Se connecter</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>

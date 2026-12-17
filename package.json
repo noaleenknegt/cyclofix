@@ -1,0 +1,32 @@
+{
+  "name": "cyclofix",
+  "version": "1.0.0",
+  "description": "Espace client Cyclo'Fix — gestion des comptes clients (atelier de réparation de vélos à Belfort)",
+  "homepage": "https://github.com/noaleenknegt/cyclofix#readme",
+  "bugs": {
+    "url": "https://github.com/noaleenknegt/cyclofix/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noaleenknegt/cyclofix.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node db/init.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^17.0.0",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.16.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

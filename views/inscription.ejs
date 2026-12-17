@@ -1,0 +1,133 @@
+<%- include("partials/header") %>
+
+<section class="card form-card">
+  <h1>Créer un compte</h1>
+  <p class="form-intro">Tous les champs marqués d’un astérisque (<span aria-hidden="true">*</span>) sont obligatoires.</p>
+
+  <% if (globalError) { %>
+    <div class="alert alert-error" role="alert">
+      <%= globalError %>
+    </div>
+  <% } %>
+
+  <form action="/inscription" method="POST" novalidate data-prevent-double-submit>
+    <div class="form-group">
+      <label for="firstName">Prénom <span class="required-mark" aria-hidden="true">*</span></label>
+      <input
+        type="text"
+        id="firstName"
+        name="firstName"
+        value="<%= values.firstName %>"
+        autocomplete="given-name"
+        enterkeyhint="next"
+        maxlength="100"
+        required
+        <% if (errors.firstName) { %>aria-invalid="true" aria-describedby="firstName-error"<% } %>
+      >
+      <% if (errors.firstName) { %>
+        <p id="firstName-error" class="field-error"><%= errors.firstName %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Nom <span class="required-mark" aria-hidden="true">*</span></label>
+      <input
+        type="text"
+        id="lastName"
+        name="lastName"
+        value="<%= values.lastName %>"
+        autocomplete="family-name"
+        enterkeyhint="next"
+        maxlength="100"
+        required
+        <% if (errors.lastName) { %>aria-invalid="true" aria-describedby="lastName-error"<% } %>
+      >
+      <% if (errors.lastName) { %>
+        <p id="lastName-error" class="field-error"><%= errors.lastName %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Adresse email <span class="required-mark" aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= values.email %>"
+        autocomplete="username"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+        enterkeyhint="next"
+        maxlength="255"
+        required
+        <% if (errors.email) { %>aria-invalid="true" aria-describedby="email-error"<% } %>
+      >
+      <% if (errors.email) { %>
+        <p id="email-error" class="field-error"><%= errors.email %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Mot de passe <span class="required-mark" aria-hidden="true">*</span></label>
+      <p id="password-hint" class="field-hint">Au moins 10 caractères, dont au moins un chiffre.</p>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          enterkeyhint="next"
+          minlength="10"
+          required
+          aria-describedby="password-hint<%= errors.password ? ' password-error' : '' %>"
+          <% if (errors.password) { %>aria-invalid="true"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="password"
+          aria-pressed="false"
+          aria-label="Afficher le mot de passe"
+        >Afficher</button>
+      </div>
+      <% if (errors.password) { %>
+        <p id="password-error" class="field-error"><%= errors.password %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirmer le mot de passe <span class="required-mark" aria-hidden="true">*</span></label>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          autocomplete="new-password"
+          enterkeyhint="done"
+          minlength="10"
+          required
+          <% if (errors.confirmPassword) { %>aria-invalid="true" aria-describedby="confirmPassword-error"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="confirmPassword"
+          aria-pressed="false"
+          aria-label="Afficher la confirmation du mot de passe"
+        >Afficher</button>
+      </div>
+      <% if (errors.confirmPassword) { %>
+        <p id="confirmPassword-error" class="field-error"><%= errors.confirmPassword %></p>
+      <% } %>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Créer mon compte</button>
+  </form>
+
+  <p class="form-footer-link">
+    Vous avez déjà un compte ? <a href="/connexion">Se connecter</a>
+  </p>
+</section>
+
+<%- include("partials/footer") %>

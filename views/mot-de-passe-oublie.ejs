@@ -1,0 +1,47 @@
+<%- include("partials/header") %>
+
+<section class="card form-card">
+  <h1>Mot de passe oublié</h1>
+  <p class="form-intro">
+    Indiquez votre adresse email pour générer un code temporaire à 6 chiffres (valable 15 minutes), puis appelez le comptoir Cyclo’Fix au <strong>03 84 00 00 00</strong> pour récupérer votre code.
+  </p>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form action="/mot-de-passe-oublie" method="POST" novalidate data-prevent-double-submit>
+    <div class="form-group">
+      <label for="email">Adresse email <span class="required-mark" aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= values.email %>"
+        autocomplete="email"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+        enterkeyhint="done"
+        required
+        <% if (error) { %>aria-invalid="true" aria-describedby="email-error"<% } %>
+      >
+      <% if (error) { %>
+        <p id="email-error" class="field-error"><%= error %></p>
+      <% } %>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Demander un code</button>
+  </form>
+
+  <p class="form-footer-link">
+    Vous avez déjà reçu votre code par téléphone ? <a href="/mot-de-passe-oublie/reinitialiser">Entrer mon code</a>
+  </p>
+  <p class="form-footer-link">
+    <a href="/connexion">Retour à la connexion</a>
+  </p>
+</section>
+
+<%- include("partials/footer") %>

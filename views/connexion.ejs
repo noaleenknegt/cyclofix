@@ -1,0 +1,71 @@
+<%- include("partials/header") %>
+
+<section class="card form-card">
+  <h1>Se connecter</h1>
+
+  <% if (notice) { %>
+    <div class="alert alert-success" role="status">
+      <%= notice %>
+    </div>
+  <% } %>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form action="/connexion" method="POST" novalidate data-prevent-double-submit>
+    <input type="hidden" name="redirect" value="<%= redirect %>">
+
+    <div class="form-group">
+      <label for="email">Adresse email <span class="required-mark" aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= values.email %>"
+        autocomplete="username"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+        enterkeyhint="next"
+        required
+        <% if (error) { %>aria-invalid="true"<% } %>
+      >
+    </div>
+
+    <div class="form-group">
+      <div class="label-row">
+        <label for="password">Mot de passe <span class="required-mark" aria-hidden="true">*</span></label>
+        <a href="/mot-de-passe-oublie" class="inline-link">Mot de passe oublié ?</a>
+      </div>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="current-password"
+          enterkeyhint="done"
+          required
+          <% if (error) { %>aria-invalid="true"<% } %>
+        >
+        <button
+          type="button"
+          class="btn-toggle-pwd"
+          data-toggle-password="password"
+          aria-pressed="false"
+          aria-label="Afficher le mot de passe"
+        >Afficher</button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+  </form>
+
+  <p class="form-footer-link">
+    Pas encore de compte ? <a href="/inscription">Créer un compte</a>
+  </p>
+</section>
+
+<%- include("partials/footer") %>
